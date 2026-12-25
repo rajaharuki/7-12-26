@@ -149,15 +149,15 @@ export const OUR_STORY: StoryData = {
   letter: {
     salutation: "Untuk sayanggg,",
     dateLabel: "23 Desember 2026",
-    preface: "Sebuah surat pendek yang ditulis pelan. Sentuh segel lilin untuk membukanya.",
+    preface: "surat yang aku tuliss buat kamuu hehe, jujurr ga banyaak. klikk di lilin buatt buka.",
     paragraphs: [
-      "Kalau dihitung dari 23 May 2026, sudah tujuh bulan kita berjalan bareng. Waktu terasa aneh — kadang cepat sekali, kadang terasa seperti aku sudah mengenal caramu bercerita sejak lama.",
-      "Thank you for being a soft place in the middle of noisy weeks. Aku suka hal-hal sederhana yang mungkin tidak kamu sadari: caramu mengingat detail kecil, caramu tetap sabar waktu hariku berantakan, dan caramu bikin obrolan biasa terasa worth remembering.",
-      "I do not promise that every day ahead will be effortless. Tapi aku mau tetap hadir dengan cara yang jujur, tenang, dan tidak terburu-buru — satu halaman demi satu halaman.",
-      "Terima kasih sudah jadi rumah kecil yang hangat, sayanggg. Semoga bulan-bulan berikutnya masih selembut ini, dan halaman ini selalu ada saat kamu ingin pulang sebentar.",
+      "kaloo diitung darii 23 mei, udaah 7 bulan nihh sayangg bareng samaa akuu. waktu ituu aneh yaa kadang cepett, kadang kerasa aku udahh kenall km, tapii ternyataa aku masihhh jauh dr kataa kenal kamuu ",
+      "Thank you for being a soft place in the middle of noisy weeks. akuu sukaa kamuu, cintaa kamuu, andd a little things yang kamu sukaa lakuinn, cutee aku wkwkwk, nutupp mulutt akuu kloo lgii nyocoss baeee",
+      "I do not promise that every day ahead will be effortless. Tapi aku mau tetepp hadir dengan cara yang jujur, tenang, dan ngga buruu buru, satu halaman demi satu halaman kitaa buka bareng barengg yaa sayangg.",
+      "maakasih yaa udaah jadi rumah kecil yang hangat sayanggg. Semoga bulan-bulan setelahh inii masih selembut ini, dan halaman ini selalu ada saat kamu pengen pulang sebentar.",
     ],
-    closing: "Always gently yours,",
-    signature: "Dari yang selalu pulang ke kamu",
+    closing: "Always choose u,",
+    signature: " yang selalu pulang ke kamu",
   },
   video: {
     title: "Moving frame",
