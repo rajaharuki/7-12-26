@@ -1,0 +1,1249 @@
+@import "tailwindcss";
+
+:root {
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #cfe6f7;
+  color: #2b2a3a;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.ap-root {
+  position: relative;
+  width: 100%;
+  color: var(--ap-ink);
+  font-family: var(--ap-sans);
+}
+
+.ap-scroller {
+  position: relative;
+  width: 100%;
+}
+
+.ap-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: var(--ap-h);
+  overflow: hidden;
+  color: var(--ap-chrome);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  background: radial-gradient(
+    120% 95% at 50% 40%,
+    var(--ap-desk-hi) 0%,
+    var(--ap-desk) 56%,
+    var(--ap-desk-lo) 100%
+  );
+  transition: color 360ms var(--ease-calm);
+}
+
+.ap-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    62% 48% at calc(50% + var(--px, 0) * 10%) calc(36% + var(--py, 0) * 7%),
+    var(--ap-sun),
+    transparent 72%
+  );
+}
+
+/* Whisper-quiet book chrome (no SaaS toolbar boxes!) */
+.ap-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 clamp(20px, 3.2vw, 40px);
+  height: 56px;
+}
+
+.ap-top {
+  top: 0;
+}
+
+.ap-bottom {
+  bottom: 0;
+}
+
+.ap-wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+  font-family: var(--ap-serif);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ap-chrome);
+}
+
+.ap-wordmark-sub {
+  font-family: var(--ap-serif);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ap-chrome-muted);
+}
+
+.ap-tabs {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ap-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 6px 0;
+  font-family: var(--ap-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ap-chrome-muted);
+  position: relative;
+  transition: color 180ms var(--ease-calm);
+}
+
+.ap-tab:hover {
+  color: var(--ap-chrome);
+}
+
+.ap-tab[aria-current="true"] {
+  color: var(--ap-chrome);
+  font-weight: 500;
+}
+
+.ap-tab[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--ap-accent);
+}
+
+/* Plain quiet text links in chrome */
+.ap-chrome-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ap-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ap-chrome-muted);
+  white-space: nowrap;
+  transition: color 180ms var(--ease-calm);
+}
+
+.ap-chrome-link:hover {
+  color: var(--ap-chrome);
+}
+
+/* Delicate circular hairline arrows matching the 21st.dev book screenshot */
+.ap-round-arrow {
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--ap-chrome-line);
+  background: transparent;
+  color: var(--ap-chrome);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition:
+    border-color 160ms var(--ease-calm),
+    background-color 160ms var(--ease-calm),
+    opacity 160ms var(--ease-calm);
+}
+
+.ap-round-arrow:hover:not(:disabled) {
+  border-color: var(--ap-chrome-line-strong);
+  background: var(--ap-chrome-hover);
+}
+
+.ap-round-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.ap-tab:focus-visible,
+.ap-chrome-link:focus-visible,
+.ap-round-arrow:focus-visible,
+.ap-toc-btn:focus-visible,
+.ap-print-btn:focus-visible,
+.ap-seal-btn:focus-visible,
+.ap-quiet-link:focus-visible,
+.ap-range:focus-visible {
+  outline: 1.5px solid var(--ap-accent);
+  outline-offset: 3px;
+}
+
+.ap-folio-mono {
+  font-family: var(--ap-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--ap-chrome-muted);
+  white-space: nowrap;
+}
+
+.ap-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(var(--prog, 0));
+  background: var(--ap-accent);
+  opacity: 0.72;
+  z-index: 41;
+}
+
+/* 3D Cloth-bound hardcover book */
+.ap-3d {
+  position: absolute;
+  inset: 0;
+  perspective: 2600px;
+  perspective-origin: 50% 46%;
+}
+
+.ap-book {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.ap-boards {
+  position: absolute;
+  inset: -6px -9px -9px -9px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--ap-cloth-deep),
+    var(--ap-cloth) 48%,
+    var(--ap-cloth-deep) 50%,
+    var(--ap-cloth) 52%,
+    var(--ap-cloth-deep)
+  );
+  box-shadow: 0 26px 52px rgba(20, 18, 16, 0.28);
+  opacity: var(--open, 0);
+  pointer-events: none;
+}
+
+.ap-single .ap-boards {
+  inset: -4px -7px -7px -2px;
+}
+
+.ap-under {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: var(--ap-paper);
+  pointer-events: none;
+}
+
+.ap-under-l {
+  left: 0;
+  width: 50%;
+  opacity: var(--open, 0);
+  box-shadow:
+    -1px 1px 0 var(--ap-edge-1),
+    -2px 2px 0 var(--ap-edge-2),
+    -3px 3px 0 var(--ap-edge-1),
+    -4px 4px 0 var(--ap-edge-2),
+    -10px 20px 42px rgba(24, 20, 16, 0.26);
+}
+
+.ap-under-r {
+  right: 0;
+  width: 50%;
+  box-shadow:
+    1px 1px 0 var(--ap-edge-1),
+    2px 2px 0 var(--ap-edge-2),
+    3px 3px 0 var(--ap-edge-1),
+    4px 4px 0 var(--ap-edge-2),
+    10px 20px 42px rgba(24, 20, 16, 0.26);
+}
+
+.ap-single .ap-under-l {
+  display: none;
+}
+
+.ap-single .ap-under-r {
+  width: 100%;
+}
+
+.ap-leaf {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: 50%;
+  width: 50%;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+.ap-single .ap-leaf {
+  left: 0;
+  width: 100%;
+}
+
+.ap-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 0 calc(var(--lift, 0) * 48px) rgba(24, 20, 16, calc(var(--lift, 0) * 0.28));
+}
+
+.ap-back {
+  transform: rotateY(180deg);
+}
+
+.ap-page {
+  background: var(--ap-paper);
+  color: var(--ap-ink);
+}
+
+/* Flex column guarantees running foot NEVER overlaps content */
+.ap-page-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: clamp(22px, 6.2%, 44px) clamp(24px, 6.6%, 46px) clamp(14px, 3.2%, 22px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ap-page-inner.side-l {
+  padding-right: clamp(26px, 7.6%, 54px);
+}
+
+.ap-page-inner.side-r {
+  padding-left: clamp(26px, 7.6%, 54px);
+}
+
+.ap-single .ap-page-inner.side-l,
+.ap-single .ap-page-inner.side-r {
+  padding: 24px 22px 16px;
+}
+
+.ap-page-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ap-page-foot {
+  flex: 0 0 auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ap-muted);
+  border-top: 1px solid transparent;
+}
+
+.ap-page-foot .num {
+  font-family: var(--ap-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ap-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-grain {
+  background-image: var(--ap-grain);
+  background-size: 240px 240px;
+  mix-blend-mode: multiply;
+  opacity: 0.42;
+}
+
+.ap-gutter-l {
+  background:
+    linear-gradient(
+      to left,
+      rgba(56, 44, 34, 0.22) 0%,
+      rgba(56, 44, 34, 0.08) 3%,
+      rgba(56, 44, 34, 0.02) 9%,
+      transparent 18%
+    ),
+    linear-gradient(to right, rgba(56, 44, 34, 0.06), transparent 3%);
+}
+
+.ap-gutter-r {
+  background:
+    linear-gradient(
+      to right,
+      rgba(56, 44, 34, 0.2) 0%,
+      rgba(255, 252, 245, 0.16) 1.2%,
+      rgba(56, 44, 34, 0.07) 4%,
+      rgba(56, 44, 34, 0.02) 10%,
+      transparent 18%
+    ),
+    linear-gradient(to left, rgba(56, 44, 34, 0.06), transparent 3%);
+}
+
+.ap-single .ap-gutter-l,
+.ap-single .ap-gutter-r {
+  background: linear-gradient(
+    to right,
+    rgba(56, 44, 34, 0.14),
+    rgba(56, 44, 34, 0.03) 4%,
+    transparent 10%
+  );
+}
+
+.ap-light {
+  background: radial-gradient(
+    75% 65% at calc(42% + var(--px, 0) * 28%) calc(28% + var(--py, 0) * 22%),
+    rgba(255, 252, 244, 0.34),
+    transparent 70%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.ap-dimmer {
+  background: #0f1116;
+  opacity: var(--ap-dim);
+}
+
+.ap-shade {
+  background: linear-gradient(to right, rgba(24, 20, 16, 0.36), rgba(24, 20, 16, 0.08));
+  opacity: 0;
+}
+
+.ap-back .ap-shade {
+  background: linear-gradient(to left, rgba(24, 20, 16, 0.36), rgba(24, 20, 16, 0.08));
+}
+
+/* Cloth hardcover */
+.ap-cover {
+  background: radial-gradient(120% 95% at 34% 26%, var(--ap-cloth), var(--ap-cloth-deep));
+  color: var(--ap-foil);
+  cursor: pointer;
+}
+
+.ap-cloth-tex {
+  background-image: var(--ap-cloth-tex);
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+  opacity: 0.48;
+}
+
+.ap-cover-spine {
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.4),
+    rgba(255, 255, 255, 0.08) 2.5%,
+    rgba(0, 0, 0, 0.16) 4%,
+    transparent 8%
+  );
+}
+
+.ap-cover-frame {
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(53, 86, 122, 0.42);
+  pointer-events: none;
+}
+
+.ap-cover-frame::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(53, 86, 122, 0.22);
+}
+
+.ap-cover-body {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 44px 36px;
+  gap: 14px;
+}
+
+/* Editorial typography */
+.ap-meta {
+  font-family: var(--ap-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ap-muted);
+  margin: 0;
+}
+
+.ap-label {
+  font-family: var(--ap-sans);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--ap-muted);
+  margin: 0;
+}
+
+.ap-heading {
+  font-family: var(--ap-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--ap-ink);
+  margin: 0;
+}
+
+.ap-prose {
+  font-family: var(--ap-serif);
+  font-size: 14px;
+  line-height: 1.56;
+  color: var(--ap-secondary);
+  margin: 0;
+}
+
+.ap-rule {
+  height: 1px;
+  width: 100%;
+  background: var(--ap-hairline);
+  border: 0;
+  margin: 0;
+}
+
+/* Quiet editorial text link (no pill box!) */
+.ap-quiet-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  cursor: pointer;
+  font-family: var(--ap-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ap-ink);
+  border-bottom: 1px solid var(--ap-accent);
+  transition: color 160ms var(--ease-calm), border-color 160ms var(--ease-calm);
+}
+
+.ap-quiet-link:hover {
+  color: var(--ap-accent);
+}
+
+/* TOC matching the 21st.dev book template */
+.ap-toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ap-toc-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 24px auto 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ap-ink);
+}
+
+.ap-toc-btn:hover .ap-toc-title {
+  color: var(--ap-accent);
+}
+
+.ap-toc-num {
+  font-family: var(--ap-mono);
+  font-size: 11px;
+  color: var(--ap-accent);
+}
+
+.ap-toc-title {
+  font-family: var(--ap-serif);
+  font-size: 17px;
+  line-height: 1.18;
+  color: var(--ap-ink);
+  transition: color 160ms var(--ease-calm);
+}
+
+.ap-toc-sub {
+  display: block;
+  font-family: var(--ap-sans);
+  font-size: 11.5px;
+  color: var(--ap-muted);
+  margin-top: 2px;
+}
+
+.ap-toc-leader {
+  border-bottom: 1px dotted var(--ap-hairline-strong);
+  transform: translateY(-4px);
+}
+
+.ap-toc-page {
+  font-family: var(--ap-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ap-muted);
+}
+
+/* Signature detail: hairline timeline route */
+.ap-route {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 18px;
+}
+
+.ap-route::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background: var(--ap-hairline-strong);
+}
+
+.ap-stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ap-stop::before {
+  content: "";
+  position: absolute;
+  left: -17.5px;
+  top: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ap-paper);
+  border: 1.5px solid var(--ap-accent);
+}
+
+.ap-stop.current::before {
+  background: var(--ap-accent);
+}
+
+/* Tipped-in vintage album print (crisp rectangular paper mat, ZERO rounded SaaS cards!) */
+.ap-print-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+
+.ap-print-mat {
+  width: 100%;
+  overflow: hidden;
+  padding: 4px;
+  background: #fbf8f1;
+  box-shadow:
+    0 1px 2px rgba(28, 24, 20, 0.1),
+    0 0 0 1px rgba(38, 35, 32, 0.06);
+  transition: box-shadow 200ms var(--ease-calm), transform 200ms var(--ease-calm);
+}
+
+.ap-print-btn:hover .ap-print-mat {
+  box-shadow:
+    0 4px 12px rgba(28, 24, 20, 0.14),
+    0 0 0 1px rgba(38, 35, 32, 0.12);
+}
+
+.ap-print-img-wrap {
+  width: 100%;
+  overflow: hidden;
+  background: #e9e2d4;
+}
+
+/* Folded envelope paper on Letter left page */
+.ap-envelope {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 4 / 2.75;
+  background: #efe9dc;
+  box-shadow:
+    0 2px 6px rgba(38, 32, 26, 0.08),
+    0 0 0 1px rgba(38, 35, 32, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ap-envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom right, transparent 49.4%, rgba(38, 35, 32, 0.09) 49.8%, rgba(38, 35, 32, 0.09) 50.2%, transparent 50.6%) top left / 50% 56% no-repeat,
+    linear-gradient(to bottom left, transparent 49.4%, rgba(38, 35, 32, 0.09) 49.8%, rgba(38, 35, 32, 0.09) 50.2%, transparent 50.6%) top right / 50% 56% no-repeat;
+  pointer-events: none;
+}
+
+.ap-seal-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+  transition: transform 220ms var(--ease-calm);
+}
+
+.ap-seal-btn:hover {
+  transform: scale(1.05);
+}
+
+.ap-seal-btn:active {
+  transform: scale(0.96);
+}
+
+/* Range slider */
+.ap-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: var(--ap-hairline-strong);
+  cursor: pointer;
+}
+
+.ap-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ap-accent);
+  border: 0;
+}
+
+.ap-range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ap-accent);
+  border: 0;
+}
+
+/* Calm reveal */
+.ap-reveal-item {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 420ms var(--ease-calm),
+    transform 420ms var(--ease-calm);
+}
+
+.ap-spread-live .ap-reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ap-spread-live .ap-reveal-item:nth-child(2) {
+  transition-delay: 50ms;
+}
+
+.ap-spread-live .ap-reveal-item:nth-child(3) {
+  transition-delay: 100ms;
+}
+
+@media (max-width: 920px) {
+  .ap-tabs,
+  .ap-wordmark-sub {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .ap-wordmark {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-reveal-item,
+  .ap-stage,
+  .ap-print-mat,
+  .ap-seal-btn {
+    transition: none;
+    transform: none;
+  }
+  .ap-reveal-item {
+    opacity: 1;
+  }
+}
+
+/* HP kecil (mis. iPhone SE): teks dan foto dirapatkan biar muat */
+@media (orientation: portrait) and (max-height: 700px) {
+  .ap-page-body .ap-prose {
+    font-size: 12px !important;
+    line-height: 1.45;
+  }
+  .ap-print-img-wrap {
+    aspect-ratio: 2 / 1 !important;
+  }
+}
+
+/* Semua layar: kalau isi halaman kepanjangan, halamannya bisa di-scroll */
+.ap-page-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.ap-page-body > * {
+  flex-shrink: 0;
+}
+.ap-page-body[style*="justify-content: center"] {
+  justify-content: safe center !important;
+}
+
+/* HP posisi miring */
+@media (orientation: landscape) and (max-height: 500px) {
+  .ap-page-body .ap-prose {
+    font-size: 12px !important;
+    line-height: 1.45;
+  }
+  .ap-print-img-wrap {
+    aspect-ratio: 2 / 1 !important;
+  }
+}
+
+/* 2 halaman di layar sempit: isi tiap halaman ikut mengecil */
+.ap-page-inner {
+  container-type: inline-size;
+}
+@container (max-width: 320px) {
+  .ap-page-body .ap-heading { font-size: 17px !important; line-height: 1.15; }
+  .ap-page-body .ap-prose { font-size: 10.5px !important; line-height: 1.45; }
+  .ap-page-body [style*="--ap-serif"] { font-size: 12px !important; line-height: 1.35; }
+  .ap-page-body .ap-meta,
+  .ap-page-body .ap-label { font-size: 9.5px !important; }
+  .ap-page-foot, .ap-page-foot * { font-size: 9px !important; }
+}
+@media (max-width: 640px) {
+  .ap-page-inner { padding: 14px 12px 10px; }
+}
+@container (max-width: 320px) {
+  .ap-page-body [style*="Crimson Pro, Georgia"] { font-size: 9.5px !important; line-height: 1.3; }
+}
+
+/* HP & iPad berdiri: minta dimiringin dulu. Laptop tidak kena (pointer: fine). */
+@media (pointer: coarse) and (orientation: portrait) {
+  html,
+  body {
+    overflow: hidden;
+  }
+  .ap-stage::after {
+    content: "Miringin layarnya dulu ya, biar bukunya kebuka";
+    position: absolute;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    text-align: center;
+    font: 22px/1.4 var(--ap-serif);
+    color: var(--ap-chrome);
+    background: var(--ap-desk);
+  }
+}
+
+/* Gaya terinspirasi "Biryani Legends Template" (MIT), lihat THIRD_PARTY_LICENSES.txt */
+
+/* 1. Tulisan tangan */
+.ap-script {
+  font-family: "Allura", cursive !important;
+  font-size: 1.55em !important;
+  line-height: 1.15;
+}
+.ap-spread-live .ap-write {
+  display: inline-block;
+  animation: ap-write 1.6s ease 0.5s both;
+}
+@keyframes ap-write {
+  from { clip-path: inset(-20% 100% -20% 0); }
+  to { clip-path: inset(-20% -5% -20% 0); }
+}
+
+/* 2. Judul huruf per huruf */
+.ap-word { display: inline-block; white-space: nowrap; }
+.ap-char { display: inline-block; }
+.ap-spread-live .ap-char { animation: ap-rise 0.7s var(--ease-calm) both; }
+@keyframes ap-rise {
+  from { opacity: 0; transform: translateY(0.45em); filter: blur(5px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* 3. Foto memudar nyatu ke kertas */
+.ap-print-mat {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.ap-print-img-wrap {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.ap-print-img-wrap img,
+.ap-fade-img,
+.ap-fade-art img {
+  -webkit-mask-image: radial-gradient(closest-side, #000 68%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 68%, transparent 100%);
+}
+.ap-print-img-wrap img {
+  -webkit-mask-image: radial-gradient(farthest-side, #000 62%, transparent 100%);
+  mask-image: radial-gradient(farthest-side, #000 62%, transparent 100%);
+}
+
+/* 4. Sampul berkilau */
+.ap-cover-body h1 {
+  background: linear-gradient(105deg, var(--ap-foil) 38%, #fff 50%, var(--ap-foil) 62%) 0 0 / 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ap-shine 5s linear infinite;
+}
+@keyframes ap-shine {
+  from { background-position: 0 0; }
+  to { background-position: -240% 0; }
+}
+
+/* 6. Hati melayang */
+.ap-hearts {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ap-hearts span {
+  position: absolute;
+  bottom: 0;
+  opacity: 0;
+  color: var(--ap-accent);
+  font-size: 16px;
+}
+.ap-spread-live .ap-hearts span { animation: ap-float 6.5s ease-in infinite; }
+@keyframes ap-float {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.7); }
+  20% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(14px, -170px) scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-char,
+  .ap-write,
+  .ap-hearts span,
+  .ap-cover-body h1 {
+    animation: none !important;
+  }
+}
+
+/* Pas buku ditutup, bagian dalam sampul dibuat polos */
+.ap-closing > .ap-leaf:last-child > .ap-back > * {
+  visibility: hidden;
+}
+
+/* Biar geser kiri-kanan tetap kebaca di halaman yang bisa di-scroll */
+.ap-page-body {
+  touch-action: pan-y;
+}
+
+/* Font judul; isi teks pakai Crimson Pro lewat --ap-serif */
+h1, h2, h3, .ap-heading {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 500 !important;
+}
+
+/* 7. Foto muncul dari kiri ke kanan kayak digambar */
+.ap-spread-live .ap-print-img-wrap img,
+.ap-spread-live img.ap-fade-img,
+.ap-spread-live .ap-fade-art img {
+  animation: ap-ink 2.2s ease-in-out 0.2s both;
+}
+@keyframes ap-ink {
+  from { clip-path: inset(0 100% 0 0); filter: sepia(1) contrast(1.3); }
+  65% { filter: sepia(0.7); }
+  to { clip-path: inset(0 0 0 0); filter: none; }
+}
+
+/* 8. Foto geser ngikutin kursor */
+.ap-print-img-wrap img,
+img.ap-fade-img,
+.ap-fade-art img {
+  scale: 1.06;
+  translate: calc(var(--px, 0) * 7px) calc(var(--py, 0) * 5px);
+  transition: translate 0.6s ease-out;
+}
+
+/* Di HP nggak ada kursor, jadi geser pelan sendiri */
+@media (pointer: coarse) {
+  .ap-spread-live .ap-print-img-wrap img,
+  .ap-spread-live img.ap-fade-img,
+  .ap-spread-live .ap-fade-art img {
+    animation: ap-ink 2.2s ease-in-out 0.2s both, ap-drift 9s ease-in-out 2.4s infinite alternate;
+  }
+}
+@keyframes ap-drift {
+  from { translate: 0 0; }
+  to { translate: 7px -4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-spread-live .ap-print-img-wrap img,
+  .ap-spread-live img.ap-fade-img,
+  .ap-spread-live .ap-fade-art img {
+    animation: none !important;
+    translate: none;
+  }
+}
+
+/* 9. Gambar menimpa halaman, kayak di template */
+.ap-page-body,
+.ap-page-foot {
+  position: relative;
+  z-index: 1;
+}
+.ap-pano {
+  position: absolute;
+  bottom: 0;
+  width: 200%;
+  max-width: none;
+  height: 46%;
+  object-fit: cover;
+  opacity: 0.38;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 55%);
+  mask-image: linear-gradient(transparent, #000 55%);
+}
+.ap-pano.kiri { left: 0; }
+.ap-pano.kanan { left: -100%; }
+.ap-sticker {
+  position: absolute;
+  z-index: 3;
+  top: 2%;
+  right: 4%;
+  width: 24%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 14px 24px rgba(43, 42, 58, 0.3);
+  pointer-events: none;
+  translate: calc(var(--px, 0) * -6px) calc(var(--py, 0) * -5px);
+}
+.ap-spread-live .ap-sticker {
+  animation: ap-drop 1.3s var(--ease-calm) 0.9s both;
+}
+@keyframes ap-drop {
+  from { opacity: 0; transform: translateY(-40px) scale(1.35) rotate(-14deg); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-height: 500px) {
+  .ap-sticker { width: 18%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-spread-live .ap-sticker { animation: none; }
+}
+
+/* Halaman yang nggak lagi kelihatan nggak boleh nangkep klik */
+.ap-page-inner:not(.ap-spread-live),
+.ap-page-inner:not(.ap-spread-live) * {
+  pointer-events: none !important;
+}
+
+/* Halaman foto: foto menyesuaikan tinggi halaman, jadi nggak perlu scroll */
+.ap-page-body:has(.ap-print-btn) {
+  overflow: hidden;
+}
+.ap-page-body:has(.ap-print-btn) > *:has(.ap-print-btn),
+.ap-page-body > * div:has(.ap-print-btn),
+.ap-page-body .ap-print-btn,
+.ap-page-body .ap-print-mat {
+  display: flex !important;
+  flex-direction: column;
+  flex: 1 1 0 !important;
+  min-height: 0;
+}
+.ap-page-body .ap-print-mat {
+  padding: 0;
+  background: transparent;
+  box-shadow: none !important;
+}
+.ap-page-body .ap-print-img-wrap {
+  flex: 1 1 0;
+  min-height: 0;
+  aspect-ratio: auto !important;
+}
+
+/* Halaman foto selalu pas: foto ikut tinggi halaman, tanpa scroll */
+.ap-page-body:has(.ap-foto) {
+  overflow: hidden;
+  gap: 8px !important;
+}
+.ap-page-body > .ap-foto {
+  flex: 1 1 0;
+  min-height: 0;
+  gap: 10px !important;
+}
+.ap-foto > * {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.ap-foto .ap-print-btn {
+  height: 100%;
+  min-height: 0;
+  gap: 2px;
+}
+.ap-foto .ap-print-mat {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 0;
+  box-shadow: none !important;
+}
+.ap-foto .ap-print-img-wrap {
+  height: 100%;
+  aspect-ratio: auto !important;
+}
+/* HP miring: dua foto berjejer biar nggak kepotong jadi garis */
+@media (max-height: 500px) {
+  .ap-page-body > .ap-foto {
+    flex-direction: row !important;
+    align-items: stretch;
+  }
+  .ap-foto > * {
+    width: auto !important;
+    min-width: 0;
+    margin: 0 !important;
+  }
+  .ap-foto .ap-print-btn span:first-child {
+    font-size: 10px !important;
+  }
+  .ap-foto .ap-print-btn .ap-meta {
+    display: none;
+  }
+}
+
+/* Foto di sampul */
+.ap-cover-photo {
+  height: min(36vh, 300px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  flex-shrink: 0;
+  margin-bottom: 14px;
+  border-radius: 999px 999px 6px 6px;
+  border: 5px solid #fff8fa;
+  box-shadow: 0 0 0 2px #8db8dc, 0 10px 22px rgba(43, 42, 58, 0.22);
+}
+@media (max-height: 500px) {
+  .ap-cover-photo { height: 25vh; margin-bottom: 2px; border-width: 3px; }
+  .ap-cover-body { gap: 4px !important; }
+  .ap-cover-body span { font-size: 11px !important; line-height: 1.2; }
+  .ap-cover-body h1 { font-size: 22px !important; }
+  .ap-cover-body > * { margin-top: 0 !important; }
+  .ap-cover-body > div { display: none; }
+  .ap-cover-body .ap-script { font-size: 20px !important; }
+}
+
+/* Sampul: foto ngepas di dalam bingkai */
+.ap-cover { container-type: size; }
+.ap-cover-body { padding: 40px 34px !important; gap: 8px !important; }
+.ap-cover-body > * { flex-shrink: 0; margin-top: 0 !important; }
+.ap-cover-body > .ap-cover-photo {
+  flex: 1 1 0; min-height: 0; height: auto; width: 100%; aspect-ratio: auto;
+  object-fit: cover; object-position: 50% 12%; border-radius: 10px; margin: 0 0 6px;
+}
+.ap-cover-body h1 { font-size: clamp(22px, 8cqw, 40px) !important; }
+@container (min-aspect-ratio: 11/10) {
+  .ap-cover-body {
+    display: grid !important; grid-template-columns: 46% 1fr; grid-template-rows: 1fr auto auto auto auto 1fr;
+    column-gap: 18px !important; row-gap: 6px !important; padding: 34px !important;
+  }
+  .ap-cover-body > * { grid-column: 2; }
+  .ap-cover-body > .ap-cover-photo { grid-column: 1; grid-row: 1 / -1; height: 100%; margin: 0; }
+  .ap-cover-body > span:nth-of-type(1) { grid-row: 2; }
+  .ap-cover-body > h1 { grid-row: 3; font-size: clamp(20px, 3.6cqw, 36px) !important; }
+  .ap-cover-body > span:nth-of-type(2) { grid-row: 4; }
+  .ap-cover-body > div { display: none; }
+  .ap-cover-body > span:nth-of-type(3) { grid-row: 5; }
+}
+
+/* Surat keluar dari amplop */
+.ap-letter-env { position: relative; flex: 1 1 0; min-height: 0; width: 100%; max-width: 340px; background: #d9cfbc; border-radius: 4px; }
+.ap-letter-paper {
+  position: absolute; left: 10px; right: 10px; top: 8px; bottom: 30px; overflow-y: auto; touch-action: pan-y;
+  display: flex; flex-direction: column; gap: 9px; padding: 14px 16px 24px; text-align: left;
+  background: #fffdf8; box-shadow: 0 2px 10px rgba(38, 32, 26, 0.18); animation: ap-slide-letter 700ms ease both;
+}
+.ap-letter-paper > * { flex-shrink: 0; }
+.ap-letter-pocket {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: #efe9dc; pointer-events: none;
+  clip-path: polygon(0 0, 50% 70%, 100% 0, 100% 100%, 0 100%);
+}
+@keyframes ap-slide-letter { from { transform: translateY(45%); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-height: 500px) { .ap-letter-pocket { height: 24px } .ap-letter-paper { bottom: 10px } }
